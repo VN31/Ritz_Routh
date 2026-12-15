@@ -4,14 +4,13 @@ A spectral (Ritz) solver for instantons (the most probable transition paths
 between two end points, or two fixed states of the system, typically fixed
 points in different basins of attraction) and the associated quasipotentials,
 based on the direct optimisation of the Freidlin–Wentzell action, aimed at rare
-events driven by **degenerate (hypoelliptic) diffusion**, i.e. systems where the noise
-forces only part of the phase space, such as active Ornstein–Uhlenbeck
-particles and coloured-noise reductions. There the Freidlin–Wentzell
-Lagrangian is singular and the Hamiltonian is not convex along the unforced
-degrees of freedom, so the action is treated in **Routhian** form: the momentum
-conjugate to the noisy variable is kept, the one conjugate to the deterministic
-variable is eliminated. This keeps the problem well posed and the stiffness
-`O(1)` in the degenerate limit.
+events driven by **degenerate diffusion**. This corresponds to systems where
+the noise forces only part of the phase space, such as problems with inertia,
+coloured noise, and spatially or scale-dependent forcing. There the
+Freidlin–Wentzell Lagrangian is singular and the Hamiltonian is not convex
+along the unforced degrees of freedom, so the action is treated in **Routhian**
+form: the momentum conjugate to the noisy variable is kept, the one conjugate to
+the deterministic variable is eliminated.
 
 The path is represented on a Legendre–Gauss–Lobatto spectral basis, the action
 is evaluated by Gauss quadrature, and the min-max is solved by a preconditioned
