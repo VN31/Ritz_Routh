@@ -47,15 +47,12 @@ others added as the accompanying paper is released:
 * `run_fig1_aoup.jl` : an active Ornstein–Uhlenbeck particle in a harmonic trap.
   Everything is known in closed form, so each solve reports its gap to the exact
   action and path (included).
-* quartic AOUP : the same active particle in a quartic potential; escape action
-  per unit length as a function of the noise correlation time, over several
-  decades (coming).
-* Müller–Brown : inertial (underdamped) escape in the Müller–Brown potential,
-  across masses at fixed friction, a classic two-dimensional landscape (coming).
-* Model A : an active scalar field on a ring, showing how localised nucleation
-  channels outcompete the homogeneous flip as the domain grows (coming).
-* Toner–Tu : reversal of a polar flock through the travelling-band cycle,
-  an active field theory with a non-trivial transition state (coming).
+* quartic AOUP : the same active particle in a quartic potential (coming).
+* Müller–Brown : inertial (underdamped) escape in the Müller–Brown potential
+  (coming).
+* Model A : a scalar field with time-correlated noise, on a ring (coming).
+* Toner–Tu : reversal of a polar flock through the travelling-band cycle
+  (coming).
 
 ## Usage
 
