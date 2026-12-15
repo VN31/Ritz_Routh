@@ -1,5 +1,4 @@
-# Ritz_Routh: A Spectral, Routhian-based, solver for instantons
-
+# Ritz_Routh: A Spectral, Routhian-based, solver
 The solver computes instantons and quasipotentials in systems with
 **degenerate diffusion**, ie where the noise forces only part of the degree of freedom.
 This corresponds in particular to problems with inertia, coloured noise, and spatially or scale-dependent forcing.
