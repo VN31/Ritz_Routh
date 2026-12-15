@@ -1,7 +1,7 @@
 # Ritz_Routh
 
-A spectral (Ritz) solver for instantons and their associated quasipotentials in
-systems with **degenerate diffusion**. This corresponds to systems where the
+A spectral (Ritz) solver for instantons and quasipotentials in systems with
+**degenerate diffusion**. This corresponds to systems where the
 noise forces only part of the phase space, such as problems with inertia,
 coloured noise, and spatially or scale-dependent forcing.
 
