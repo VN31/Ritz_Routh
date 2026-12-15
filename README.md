@@ -47,7 +47,8 @@ others added as the accompanying paper is released:
 * `run_fig1_aoup.jl` : an active Ornstein–Uhlenbeck particle in a harmonic trap.
   Everything is known in closed form, so each solve reports its gap to the exact
   action and path (included).
-* quartic AOUP : the same active particle in a quartic potential (coming).
+* quartic AOUP : the same active particle in a quartic potential. Evolution of
+  the escape action as a function of the noise correlation time (coming).
 * Müller–Brown : inertial (underdamped) escape in the Müller–Brown potential
   (coming).
 * Model A : a scalar field with time-correlated noise, on a ring (coming).
