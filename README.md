@@ -1,49 +1,45 @@
 # Ritz_Routh
 
-Spectral (Ritz) solver for **instantons and quasipotentials of degenerate /
-hypoelliptic noise** — systems where the noise does not act on every variable,
-e.g. active Ornstein–Uhlenbeck particles (AOUP) and non-Markovian (coloured
-noise) reductions. The action is handled in **Routhian** form (the fast/noisy
-variable's momentum is kept; the slow variable's is eliminated), which keeps
-the stiffness `O(1)` and makes the degenerate-noise limit well posed.
+A spectral (Ritz) solver for instantons and quasipotentials, based on the
+direct optimisation of the Freidlin–Wentzell action, aimed at rare events
+driven by **degenerate (hypoelliptic) diffusion** — systems where the noise
+forces only part of the phase space, such as active Ornstein–Uhlenbeck
+particles and coloured-noise reductions. There the Freidlin–Wentzell
+Lagrangian is singular and the Hamiltonian is not convex along the unforced
+degrees of freedom, so the action is treated in **Routhian** form: the momentum
+conjugate to the noisy variable is kept, the one conjugate to the deterministic
+variable is eliminated. This keeps the problem well posed and the stiffness
+`O(1)` in the degenerate limit.
 
-## Method
+The path is represented on a Legendre–Gauss–Lobatto spectral basis, the action
+is evaluated by Gauss quadrature, and the min-max is solved by a preconditioned
+gradient descent–ascent flow (Anderson-accelerated, with a frozen Gauss–Newton
+preconditioner), in either the on-shell (geometric) or real-time
+parametrisation.
 
-Nodal values on `N = n+1` Legendre–Gauss–Lobatto points; the action is
-evaluated on a refined Gauss grid (`FastGaussQuadrature`). The min-max is
-solved by gradient descent–ascent (IMEX descent in the path, Uzawa ascent in
-the multiplier) with Anderson acceleration and a frozen Gauss–Newton
-preconditioner. The reparametrisation rate `λ(s)` supports both the
-on-shell (geometric, `T = ∞`) and real-time parametrisations.
+## Layout
 
 ```
-core/     spectral.jl (LGL/Gauss, build_ops), reparametrisation.jl (λ_OS / λ_R),
-          action.jl (Routhian density + metric 𝒢, action), gradients.jl
-          (complex-step), anderson.jl, precond.jl (Gauss–Newton), gda.jl (loop)
-models/   aoup_harmonic.jl  — AOUP in a harmonic trap, the exact test bench
-runs/     run_fig1_aoup.jl  — harmonic AOUP figure (joint + marginal + P_st)
+core/     spectral.jl, reparametrisation.jl (λ_OS / λ_R), action.jl
+          (Routhian density + metric), gradients.jl, anderson.jl, precond.jl, gda.jl
+models/   aoup_harmonic.jl  — AOUP in a harmonic trap (exact test bench)
+runs/     run_fig1_aoup.jl
 ```
 
 A system is a named tuple `(; dx, dη, r, τ, γ, marginal, fminus, fplus, xa, xb,
-ηa, ηb)`. `solve(ops, sys, par)` returns the path, the action `S`, the physical
-action and convergence diagnostics.
+ηa, ηb)`; `solve(ops, sys, par)` returns the path, the action and convergence
+diagnostics.
 
-## Exact anchor
-
-Harmonic AOUP, `r = τ = 1`, joint transition `(−1,0) → (1,0)`:
-`S = 4.0` exactly (`S = zᵀ Σ⁻¹ z` at the target). The solver recovers
-`4.0000009` (first-order flow, default `gtol = 1e-5`).
-
-## Use
+## Usage
 
 ```bash
-julia --project=. -e 'using Pkg; Pkg.instantiate()'   # first time
+julia --project=. -e 'using Pkg; Pkg.instantiate()'   # first time only
 julia runs/run_fig1_aoup.jl
 ```
 
-## Scope of this public copy
+For the harmonic AOUP everything is known in closed form, so each solve reports
+its gap to the exact action — the natural first check that the method is
+working.
 
-This repository ships the **harmonic AOUP** model and its figure only — the
-exact, self-validating benchmark. The quartic AOUP, Model A (active field),
-Müller–Brown and Toner–Tu models, and their figure scripts, are part of the
-in-progress paper and are not included here.
+This public copy ships the harmonic-AOUP benchmark only; the other models and
+figures belong to an in-progress paper.
