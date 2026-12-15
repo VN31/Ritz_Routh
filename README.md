@@ -40,12 +40,22 @@ diagnostics.
 
 ## Examples
 
-A few examples are provided in the repository (with more to come), including:
+The method spans degenerate-noise problems from exactly solvable benchmarks to
+active field theories. The repository ships the first example below, with the
+others added as the accompanying paper is released:
 
-1. An active particle in a one-dimensional harmonic potential. This problem is
-   analytically solvable, so each numerical solve reports its gap to the exact
-   action and path.
-2. TBA.
+* `run_fig1_aoup.jl` : an active Ornstein–Uhlenbeck particle in a harmonic trap.
+  Everything is known in closed form, so each solve reports its gap to the exact
+  action and path (included).
+* quartic AOUP : the same active particle in a quartic potential; escape action
+  per unit length as a function of the noise correlation time, over several
+  decades (coming).
+* Müller–Brown : inertial (underdamped) escape in the Müller–Brown potential,
+  across masses at fixed friction, a classic two-dimensional landscape (coming).
+* Model A : an active scalar field on a ring, showing how localised nucleation
+  channels outcompete the homogeneous flip as the domain grows (coming).
+* Toner–Tu : reversal of a polar flock through the travelling-band cycle,
+  an active field theory with a non-trivial transition state (coming).
 
 ## Usage
 
