@@ -1,12 +1,11 @@
-# Ritz_Routh
+# Ritz_Routh: A Spectral, Routhian-based, solver for instantons
 
-A spectral (Ritz) solver for instantons and quasipotentials in systems with
-**degenerate diffusion**. This arises when the
-noise forces only part of the phase space, such as problems with inertia,
-coloured noise, and spatially or scale-dependent forcing.
+The solver computes instantons and quasipotentials in systems with
+**degenerate diffusion**, ie where the noise forces only part of the degree of freedom.
+This corresponds in particular to problems with inertia, coloured noise, and spatially or scale-dependent forcing.
 
 There, the Freidlin–Wentzell Lagrangian is singular and classical direct
-minimisation is not tractable. Here, the action is handled in **Routhian** form.
+minimisation is not tractable. Here, the action is thus handled in **Routhian** form.
 Starting from the Freidlin–Wentzell Hamiltonian, the momenta conjugate to the
 noisy variables are eliminated by a Legendre transform, recovering a partial
 Lagrangian form, while the momenta conjugate to the remaining variables are
