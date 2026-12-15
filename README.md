@@ -51,8 +51,9 @@ others added as the accompanying paper is released:
   the escape action as a function of the noise correlation time (coming).
 * Müller–Brown : inertial (underdamped) escape in the Müller–Brown potential
   (coming).
-* Model A : a scalar field with time-correlated noise, on a ring (coming).
-* Toner–Tu : reversal of a polar flock through the travelling-band cycle
+* Model A : nucleation in a phase-field model, driven by time-correlated noise
+  (coming).
+* Toner–Tu : reversal of a polar flock through a limit cycle on the separatrix
   (coming).
 
 ## Usage
